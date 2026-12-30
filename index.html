@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Reglamento Oficial · Pixelópolis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0b0e;
+      --surface-2: #111318;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --gold: #fbbf24;
+      --danger: #f87171;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-image:
+        radial-gradient(600px circle at 50% -120px, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(500px circle at 85% 10%, rgba(251, 191, 36, 0.05), transparent 70%);
+      background-repeat: no-repeat;
+    }
+
+    a { color: inherit; }
+
+    /* ===== CABECERA / HERO ===== */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 38px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-frame {
+      position: relative;
+      width: min(320px, 84vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.45), rgba(255, 255, 255, 0.06) 45%, rgba(251, 191, 36, 0.35));
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.9),
+        0 0 70px rgba(56, 189, 248, 0.16);
+      margin-bottom: 22px;
+      transition: transform 0.35s ease;
+    }
+    .logo-frame:hover { transform: translateY(-3px); }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      background: #071324;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .badge span.dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      line-height: 1.08;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #7dd3fc, #38bdf8, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.lead {
+      margin: 0 0 20px;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ===== BOTÓN DISCORD PRINCIPAL ===== */
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--discord);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 6px 20px rgba(88, 101, 242, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-discord svg {
+      width: 20px; height: 20px;
+      flex: none;
+    }
+    .btn-discord:hover {
+      background: var(--discord-hover);
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 28px rgba(88, 101, 242, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .btn-discord:active {
+      transform: translateY(0);
+    }
+
+    .btn-discord-hero {
+      animation: discordPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes discordPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(88, 101, 242, 0.45), 0 0 0 0 rgba(88, 101, 242, 0.35); }
+      50%      { box-shadow: 0 6px 24px rgba(88, 101, 242, 0.65), 0 0 0 8px rgba(88, 101, 242, 0); }
+    }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      width: 100%;
+      background: #050608;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px 10px 34px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      width: 16px; height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .nav-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7688;
+      margin: 6px 4px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .nav-list a .num {
+      font-size: 11px;
+      font-weight: 700;
+      width: 22px; height: 22px;
+      display: grid; place-items: center;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      flex: none;
+    }
+    .nav-list a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+    .nav-list a.active {
+      color: #fff;
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .nav-list a.active .num {
+      background: var(--accent);
+      color: #021526;
+    }
+
+    .side-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-util {
+      background: #12141a;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-util:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: #171b24;
+    }
+
+    /* ===== CONTENIDO / SECCIONES ===== */
+    .content-area { display: flex; flex-direction: column; gap: 14px; }
+
+    .notice {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.02));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #cfe9fb;
+    }
+    .notice svg {
+      width: 20px; height: 20px;
+      color: var(--accent);
+      flex: none;
+      margin-top: 2px;
+    }
+
+    details.rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      scroll-margin-top: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    details.rule-card[open] {
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    details.rule-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+    details.rule-card summary::-webkit-details-marker { display: none; }
+
+    .sec-num {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      flex: none;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .sec-title-wrap { flex: 1; min-width: 0; }
+    .sec-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 22px; height: 22px;
+      color: var(--muted);
+      transition: transform 0.25s ease, color 0.2s;
+      flex: none;
+    }
+    details[open] .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .rule-body {
+      padding: 0 20px 20px 68px;
+      border-top: 1px solid var(--border);
+    }
+
+    ul.rule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    ul.rule-list li {
+      position: relative;
+      padding: 10px 12px 10px 28px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #dce3ec;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    ul.rule-list li::before {
+      content: "";
+      position: absolute;
+      left: 12px; top: 18px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    ul.rule-list li:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    ul.rule-list li strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .tag-sanction {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      vertical-align: middle;
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+      color: #647084;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 880px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 8px 14px 60px;
+        gap: 16px;
+      }
+      .sidebar {
+        position: static;
+        padding: 12px;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-list a { flex: none; }
+      .rule-body { padding: 0 16px 18px 16px; }
+      .hero { padding: 26px 16px 18px; }
+      .logo-frame { width: min(260px, 76vw); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="logo-frame">
+      <img id="serverLogo" src="pixelopolis.jpg" alt="Logo de Pixelópolis">
+    </div>
+
+    <div class="badge"><span class="dot"></span> Zaragoza ESP · Servidor RP</div>
+    <h1>Reglamento <em>Pixelópolis</em></h1>
+    <p class="lead">Normativa oficial de convivencia y rol. El desconocimiento de las normas no exime de su cumplimiento.</p>
+
+    <!-- ÚNICO BOTÓN DISCORD (CABECERA) -->
+    <a class="btn-discord btn-discord-hero" href="https://discord.gg/4CNqd8Zhvh" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+      </svg>
+      Únete a nuestro Discord
+    </a>
+  </header>
+
+  <div class="shell">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar norma..." aria-label="Buscar norma">
+      </div>
+
+      <div class="nav-title">Secciones</div>
+      <nav class="nav-list" id="navList">
+        <a href="#convivencia" class="active"><span class="num">1</span> Convivencia</a>
+        <a href="#organizacion"><span class="num">2</span> Organización</a>
+        <a href="#conceptos"><span class="num">3</span> Conceptos de rol</a>
+        <a href="#limites"><span class="num">4</span> Límites</a>
+        <a href="#combate"><span class="num">5</span> Combate</a>
+        <a href="#sanciones"><span class="num">6</span> Sanciones</a>
+      </nav>
+
+      <div class="side-actions">
+        <button class="btn-util" id="expandAll">Abrir todo</button>
+        <button class="btn-util" id="collapseAll">Cerrar todo</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content-area" id="contentArea">
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/>
+        </svg>
+        <div>
+          <strong>Aviso importante:</strong> Al entrar al servidor aceptas este reglamento. Las sanciones pueden variar según la gravedad y reincidencia.
+        </div>
+      </div>
+
+      <details class="rule-card" id="convivencia" open>
+        <summary>
+          <span class="sec-num">01</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Convivencia y respeto</div>
+            <div class="sec-sub">Comportamiento básico dentro y fuera del rol</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>Respeto absoluto:</strong> trata con educación a todos los jugadores y miembros del staff.</li>
+            <li><strong>Sin discriminación:</strong> prohibido el racismo, xenofobia, sexismo, homofobia o cualquier forma de odio.</li>
+            <li><strong>Cero acoso:</strong> no se permite el acoso dentro del servidor, Discord o mensajes privados.</li>
+            <li><strong>Spam y publicidad:</strong> no compartas enlaces ni promociones de otras comunidades sin autorización.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rule-card" id="organizacion">
+        <summary>
+          <span class="sec-num">02</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Organización del servidor</div>
+            <div class="sec-sub">Identidad, canales y roles profesionales</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>Nombre correcto:</strong> tu nombre debe seguir el formato establecido por el servidor.</li>
+            <li><strong>Uso de canales:</strong> utiliza cada canal para su temática correspondiente y evita el spam.</li>
+            <li><strong>Roles profesionales:</strong> no ejerzas como médico, policía, mecánico o similar sin pertenecer a la facción oficial.</li>
+            <li><strong>Respeto a los roles:</strong> no obligues a otros jugadores a seguir roles que incomoden o rompan su personaje.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rule-card" id="conceptos">
+        <summary>
+          <span class="sec-num">03</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Conceptos de rol</div>
+            <div class="sec-sub">Inmersión, coherencia e interpretación</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>Mantén el personaje:</strong> no rompas la inmersión ni hables fuera de contexto durante una escena.</li>
+            <li><strong>Diálogos coherentes:</strong> adapta lo que dices y haces al entorno y a la situación real del rol.</li>
+            <li><strong>Turnos de palabra:</strong> respeta el orden en escenas con varios participantes.</li>
+            <li><strong>Ciudad viva:</strong> interpreta teniendo en cuenta que existen civiles y entorno alrededor.</li>
+            <li><strong>Sin AFK prolongado:</strong> evita quedarte inactivo en momentos importantes de rol.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rule-card" id="limites">
+        <summary>
+          <span class="sec-num">04</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Información y límites</div>
+            <div class="sec-sub">Meta-Gaming, Power-Gaming y evasión</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>No Meta-Gaming (MG):</strong> no uses información obtenida fuera del rol para beneficiarte dentro de él.</li>
+            <li><strong>No Power-Gaming (PG):</strong> evita acciones imposibles, sobrehumanas o ilógicas para tu personaje.</li>
+            <li><strong>No forzar rol:</strong> no impongas situaciones irreales o sin escapatoria a otros jugadores.</li>
+            <li><strong>No evadir rol:</strong> prohibido desconectarse o cambiar de personaje para evitar consecuencias de una escena.</li>
+            <li><strong>Cero OOC en escena:</strong> no mezcles conversaciones fuera de personaje con el rol activo.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rule-card" id="combate">
+        <summary>
+          <span class="sec-num">05</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Combate y movimiento</div>
+            <div class="sec-sub">VDM, NVV y realismo en enfrentamientos</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>Vehicle Deathmatch (VDM):</strong> prohibido atropellar a propósito sin un motivo de rol justificado.</li>
+            <li><strong>Bunnyhopping:</strong> no saltes repetidamente para desplazarte más rápido.</li>
+            <li><strong>Sin zig-zag:</strong> evita movimientos irreales para esquivar disparos.</li>
+            <li><strong>Valora tu vida (NVV):</strong> si te apuntan en clara desventaja, obedece y actúa con lógica.</li>
+            <li><strong>Rolea las heridas:</strong> interpreta golpes y disparos; no los ignores salvo daños menores de NPC.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rule-card" id="sanciones">
+        <summary>
+          <span class="sec-num">06</span>
+          <div class="sec-title-wrap">
+            <div class="sec-title">Sanciones y apelaciones</div>
+            <div class="sec-sub">Procedimiento ante incumplimientos</div>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="rule-body">
+          <ul class="rule-list">
+            <li><strong>Aviso / Warning:</strong> para faltas leves o primeras infracciones <span class="tag-sanction">Leve</span></li>
+            <li><strong>Kick / Expulsión temporal:</strong> por incumplimientos reiterados o faltas medias <span class="tag-sanction">Media</span></li>
+            <li><strong>Ban temporal o permanente:</strong> para faltas graves, acoso, trampas o evasión de rol <span class="tag-sanction">Grave</span></li>
+            <li><strong>Apelaciones:</strong> puedes abrir ticket en Discord dirigido al equipo de administración con pruebas claras.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="empty-search" id="emptySearch">
+        No se encontraron normas que coincidan con tu búsqueda.
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    © Pixelópolis · Zaragoza ESP · Reglamento Oficial
+  </footer>
+
+  <script>
+    /* Detección automática del logo */
+    (function loadLogoFallbacks() {
+      const img = document.getElementById('serverLogo');
+      const candidates = [
+        'pixelopolis.jpg', 'pixelopolis.png', 'pixelopolis.jpeg', 'pixelopolis.webp',
+        'PIXELOPOLIS.jpg', 'PIXELOPOLIS.png', 'logo.jpg', 'logo.png'
+      ];
+      let idx = 0;
+      img.addEventListener('error', () => {
+        idx++;
+        if (idx < candidates.length) img.src = candidates[idx];
+      });
+    })();
+
+    /* Abrir / cerrar todo */
+    const detailsList = () => document.querySelectorAll('details.rule-card');
+    document.getElementById('expandAll').addEventListener('click', () => {
+      detailsList().forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      detailsList().forEach(d => d.open = false);
+    });
+
+    /* Buscador */
+    const searchInput = document.getElementById('searchInput');
+    const emptySearch = document.getElementById('emptySearch');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let totalVisibleCards = 0;
+      detailsList().forEach(card => {
+        const items = card.querySelectorAll('ul.rule-list li');
+        const titleText = card.querySelector('.sec-title').textContent.toLowerCase();
+        const subText = card.querySelector('.sec-sub').textContent.toLowerCase();
+        let visibleItems = 0;
+        items.forEach(li => {
+          const match = !q || li.textContent.toLowerCase().includes(q);
+          li.style.display = match ? '' : 'none';
+          if (match) visibleItems++;
+        });
+        const titleMatch = !q || titleText.includes(q) || subText.includes(q);
+        if (q) {
+          const finalShow = visibleItems > 0 || titleMatch;
+          card.style.display = finalShow ? '' : 'none';
+          if (finalShow) { card.open = true; totalVisibleCards++; }
+        } else {
+          card.style.display = '';
+          items.forEach(li => li.style.display = '');
+          totalVisibleCards++;
+        }
+      });
+      emptySearch.style.display = (q && totalVisibleCards === 0) ? 'block' : 'none';
+    });
+
+    /* Enlace activo en la barra lateral */
+    const navLinks = document.querySelectorAll('#navList a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(l => {
+              l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      detailsList().forEach(sec => observer.observe(sec));
+    }
+  </script>
+</body>
+</html>
